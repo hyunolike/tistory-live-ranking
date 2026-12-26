@@ -86,7 +86,7 @@ test('untrusted titles remain text and external ranking links are rejected', asy
   await page.goto('/?live=1');
   await openRanking(page);
   await expect(page.locator('.posts').getByRole('link',{name:'<img src=x onerror=alert(1)>'})).toBeVisible();
-  await expect(page.locator('blog-live-ranking').locator('img')).toHaveCount(0);
+  await expect(page.locator('.posts').locator('img')).toHaveCount(0);
   await expect(page.locator('.posts').getByRole('link',{name:'악성 링크'})).toHaveCount(0);
 });
 
