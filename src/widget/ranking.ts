@@ -3,7 +3,7 @@ import { BLOG_ORIGIN, normalizeBlogOrigin, postIdFromUrl, type RankingResponse, 
 import { demoRanking } from './demo-data.ts';
 
 export class BlogLiveRanking extends HTMLElement {
-  static observedAttributes=['api-base','demo','site','blog-origin'];
+  static observedAttributes=['api-base','demo','site','blog-origin','promotion'];
   private selected:RankingWindow='24h';
   private generation=0;
   private request?:AbortController;
@@ -56,6 +56,12 @@ export class BlogLiveRanking extends HTMLElement {
           <div class="toolbar"><div class="periods" role="group" aria-label="집계 기간"><button type="button" data-window="1h" aria-pressed="false">최근 1시간</button><button type="button" data-window="24h" aria-pressed="true">최근 24시간</button></div><span class="metric-label">중복 제외 조회</span></div>
           <ol class="posts" aria-label="인기글 순위"></ol>
           <div class="state" role="status" aria-live="polite" hidden></div>
+          <aside class="promotion" aria-label="게임 홍보" hidden>
+            <a class="promotion-link" href="https://ai-nunchi-game.hyunolike.dev/" target="_blank" rel="noopener noreferrer" aria-label="AI 눈치게임 게임 시작 (새 창)">
+              <img class="promotion-image" width="1200" height="480" loading="lazy" decoding="async" alt="여섯 AI 로봇과 주황 고양이가 겨루는 픽셀아트 게임">
+              <span class="promotion-copy"><span class="promotion-meta"><span class="promotion-label">홍보</span><span>2분 게임</span></span><strong>AI 눈치게임</strong><span class="promotion-description">AI 6팀과 겨루는 2분 눈치 싸움</span><span class="promotion-cta">게임 시작 <span aria-hidden="true">↗</span></span></span>
+            </a>
+          </aside>
           <footer class="foot"><span class="basis">같은 IP의 같은 글은 30분에 한 번 반영합니다.</span><span class="stamp"></span></footer>
         </div>
       </section>`;
@@ -83,11 +89,27 @@ export class BlogLiveRanking extends HTMLElement {
       void this.load();
     }));
     this.retry.addEventListener('click',()=>void this.load());
+    this.root.querySelector('.promotion-image')!.addEventListener('error',event=>{(event.target as HTMLImageElement).hidden=true;});
   }
 
   connectedCallback(){this.mounted=true;this.motion.addEventListener('change',this.motionChanged);document.addEventListener('pointerdown',this.outside);document.addEventListener('visibilitychange',this.visibility);void this.load();this.startTimer();}
   disconnectedCallback(){this.mounted=false;this.hovered=false;++this.generation;this.request?.abort();this.stopTimer();this.stopRotation();this.motion.removeEventListener('change',this.motionChanged);document.removeEventListener('pointerdown',this.outside);document.removeEventListener('visibilitychange',this.visibility);}
-  attributeChangedCallback(){if(this.mounted&&this.isConnected){this.previous.clear();void this.load();this.stopTimer();this.startTimer();}}
+  attributeChangedCallback(name:string){
+    if(name==='promotion'){if(this.mounted)this.updatePromotion();return;}
+    if(this.mounted&&this.isConnected){this.previous.clear();void this.load();this.stopTimer();this.startTimer();}
+  }
+  private updatePromotion(){
+    const slot=this.root.querySelector<HTMLElement>('.promotion')!;
+    slot.hidden=this.getAttribute('promotion')!=='ai-nunchi-game'||!this.items.length;
+    if(slot.hidden)return;
+    try{
+      const base=new URL(this.getAttribute('api-base')||location.origin,location.href);
+      if(!['http:','https:'].includes(base.protocol))throw new Error('Invalid asset origin');
+      const image=this.root.querySelector<HTMLImageElement>('.promotion-image')!;
+      const source=new URL('/assets/ai-nunchi-banner.webp',base).href;
+      if(image.src!==source){image.hidden=false;image.src=source;}
+    }catch{slot.hidden=true;}
+  }
   private setExpanded(expanded:boolean){
     this.expanded=expanded;this.panel.hidden=!expanded;
     this.toggle.setAttribute('aria-expanded',String(expanded));
@@ -119,6 +141,7 @@ export class BlogLiveRanking extends HTMLElement {
   private tickerMessage(message:string){
     this.items=[];this.ticker.hidden=true;this.ticker.removeAttribute('href');
     this.placeholder.hidden=false;this.placeholder.textContent=message;
+    this.updatePromotion();
     this.syncRotation();
   }
   private stopTimer(){if(this.interval)clearInterval(this.interval);this.interval=undefined;}
@@ -181,6 +204,7 @@ export class BlogLiveRanking extends HTMLElement {
     const focusedUrl=focused instanceof HTMLAnchorElement&&focused.classList.contains('post-link')?focused.href:null;
     const currentId=this.items[this.current]?.postId;
     this.items=data.items;
+    this.updatePromotion();
     this.current=Math.max(0,this.items.findIndex(item=>item.postId===currentId));
     if(this.items.length)this.showTicker();else this.tickerMessage('아직 집계된 글이 없습니다.');
     this.syncRotation();

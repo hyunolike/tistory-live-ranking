@@ -1,5 +1,16 @@
 # Live ranking Implementation Plan
 
+## 선택형 게임 배너 — R12, 2026-12-26
+
+- [x] 사용자 승인된 하단 이미지형 명세와 구현 체크리스트 작성
+- [x] 내장 image_gen으로 새 전용 이미지 생성, 1200×480 WebP 정적 자산 포함
+- [x] 선택형 카드와 안전한 직접 링크, 실패 대체 및 상태별 노출 구현
+- [x] 데모와 소유자 설치 예시, README 갱신
+- [x] 타입 검사, API 테스트 31/31, 빌드 dry-run 통과
+- [x] 전체 브라우저 29/29, 화면 직접 확인, 새 문맥 독립 변경 검토 LGTM 및 기록
+
+작업 위치는 `feat/ai-nunchi-promotion` worktree다. 운영 배포와 실제 스킨 수정은 별도 범위다.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox syntax for tracking.
 
 **Goal:** 별도 저장소에서 기존 티스토리 디자인과 어울리는 실제 집계 위젯을 구현하고 설치 가능한 상태로 준비한다.
