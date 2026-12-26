@@ -59,7 +59,7 @@ export class BlogLiveRanking extends HTMLElement {
           <aside class="promotion" aria-label="게임 홍보" hidden>
             <a class="promotion-link" href="https://ai-nunchi-game.hyunolike.dev/" target="_blank" rel="noopener noreferrer" aria-label="AI 눈치게임 게임 시작 (새 창)">
               <img class="promotion-image" width="1200" height="480" loading="lazy" decoding="async" alt="여섯 AI 로봇과 주황 고양이가 겨루는 픽셀아트 게임">
-              <span class="promotion-copy"><span class="promotion-meta"><span class="promotion-label">홍보</span><span>2분 게임</span></span><strong>AI 눈치게임</strong><span class="promotion-description">AI 6팀과 겨루는 2분 눈치 싸움</span><span class="promotion-cta">게임 시작 <span aria-hidden="true">↗</span></span></span>
+              <span class="promotion-copy"><span class="promotion-meta"><span class="promotion-label">홍보</span><span>2분 게임</span></span><strong>AI 눈치게임</strong><span class="promotion-description">AI가 고른 답을 맞혀보세요</span><span class="promotion-cta">게임 시작 <span aria-hidden="true">↗</span></span></span>
             </a>
           </aside>
           <footer class="foot"><span class="basis">같은 IP의 같은 글은 30분에 한 번 반영합니다.</span><span class="stamp"></span></footer>

@@ -74,7 +74,7 @@ test('asset uses API origin and broken image retains usable text and game link',
   expect(images).toEqual(['https://widgets.test/assets/ai-nunchi-banner.webp']);
   await expect(page.locator('.promotion-image')).toBeHidden();
   await expect(page.getByRole('link',{name:'AI 눈치게임 게임 시작 (새 창)'})).toBeVisible();
-  await expect(page.locator('.promotion-description')).toHaveText('AI 6팀과 겨루는 2분 눈치 싸움');
+  await expect(page.locator('.promotion-description')).toHaveText('AI가 고른 답을 맞혀보세요');
   await page.locator('blog-live-ranking').evaluate(el=>el.setAttribute('api-base','javascript:alert(1)'));
   await expect(page.locator('.promotion')).toBeHidden();
 });
