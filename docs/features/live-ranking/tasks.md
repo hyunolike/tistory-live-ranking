@@ -1,5 +1,12 @@
 # Live ranking Implementation Plan
 
+## 소유자 블로그 배너 자동 표시 — R12, 2026-12-28
+
+- [x] 소유자 블로그 기본 표시, `promotion="none"` 해제, 다른 블로그 미표시 테스트를 먼저 작성하고 실패 확인
+- [x] 위젯 표시 조건 구현과 명세, 설계, README 갱신
+- [x] 타입 검사, API 테스트, 빌드 dry-run, 전체 브라우저 테스트
+- [x] 운영 배포와 실제 블로그 데스크톱 표시 확인 ([배포 기록](deployment.md))
+
 ## 선택형 게임 배너 — R12, 2026-12-26
 
 - [x] 그림 보완: 빈 간판 제거와 캐릭터 확대, 이미지 교체 후 타입/API31/빌드/브라우저29 재검증, 3개 화면 너비와 독립 시각 검토 LGTM
@@ -11,7 +18,7 @@
 - [x] 타입 검사, API 테스트 31/31, 빌드 dry-run 통과
 - [x] 전체 브라우저 29/29, 화면 직접 확인, 새 문맥 독립 변경 검토 LGTM 및 기록
 
-작업 위치는 `feat/ai-nunchi-promotion` worktree다. PR #5로 main에 병합했고 2026-12-28에 운영 반영을 확인했다. 실제 스킨에는 `promotion` 속성이 없어 배너가 표시되지 않는다. 노출 여부는 소유자가 결정한다.
+작업 위치는 `feat/ai-nunchi-promotion` worktree다. PR #5로 main에 병합했고 2026-12-28에 운영 반영을 확인했다. 실제 스킨에 `promotion` 속성이 없어 표시되지 않던 문제는 위의 자동 표시 작업으로 해결했다.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox syntax for tracking.
 

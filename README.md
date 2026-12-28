@@ -155,7 +155,7 @@ CSS 변수 `--ranking-accent`, `--ranking-text`, `--ranking-muted`, `--ranking-b
 <details>
 <summary><strong>AI 눈치게임 홍보 배너 (선택)</strong></summary>
 
-순위 아래에 홍보 배너를 넣으려면 `promotion="ai-nunchi-game"`을 추가합니다. 데모와 소유자용 `examples/`에는 적용되어 있고, 공개 등록 페이지가 만드는 기본 설치 코드에는 포함하지 않습니다. 속성을 제거하면 홍보 영역도 사라집니다.
+`site="hyunolike"`로 설치한 소유자 블로그에는 순위 아래에 홍보 배너가 자동으로 표시됩니다. 숨기려면 `promotion="none"`을 추가합니다. 그 밖의 설치에서는 `promotion="ai-nunchi-game"`을 추가할 때만 표시합니다. 데모와 소유자용 `examples/`에는 적용되어 있고, 공개 등록 페이지가 만드는 기본 설치 코드에는 포함하지 않습니다. 이런 설치에서는 속성을 제거하면 홍보 영역도 사라집니다.
 
 ```html
 <blog-live-ranking

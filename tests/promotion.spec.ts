@@ -42,6 +42,34 @@ test('opt-in changes do not fetch rankings or change selected period',async({pag
   expect(calls).toBe(2);
 });
 
+test('owner blog shows promotion without an attribute; other blogs and explicit opt-out do not',async({page})=>{
+  const other='https://other.tistory.com',otherId='0123456789abcdef0123456789abcdef';
+  await page.route('**/api/rankings?*',r=>{
+    const owner=new URL(r.request().url()).searchParams.get('site')!==otherId;
+    const origin=owner?'https://hyunolike.tistory.com':other;
+    return r.fulfill({json:{...result,blogOrigin:origin,items:[{...result.items[0],url:`${origin}/81`}]}});
+  });
+  await page.goto('/?live=1');
+  const install=(attrs:Record<string,string>)=>page.locator('blog-live-ranking').evaluate((el,attrs)=>{
+    const next=document.createElement('blog-live-ranking');
+    for(const [key,value]of Object.entries(attrs))next.setAttribute(key,value);
+    el.replaceWith(next);
+  },attrs);
+  const promotion=page.locator('.promotion');
+  const open=async()=>{await page.getByRole('button',{name:'인기글 전체 보기'}).click();await expect(page.locator('.posts > li')).toHaveCount(1);};
+  const owner={site:'hyunolike','blog-origin':'https://hyunolike.tistory.com'};
+
+  await install(owner);await open();
+  await expect(promotion).toBeVisible();
+  await page.locator('blog-live-ranking').evaluate(el=>el.setAttribute('promotion','none'));
+  await expect(promotion).toBeHidden();
+  await page.locator('blog-live-ranking').evaluate(el=>el.removeAttribute('promotion'));
+  await expect(promotion).toBeVisible();
+
+  await install({site:otherId,'blog-origin':other});await open();
+  await expect(promotion).toBeHidden();
+});
+
 test('empty and initial failure hide promotion; retry restores it; cached failure keeps it',async({page})=>{
   await page.clock.install();
   let state='fail';
