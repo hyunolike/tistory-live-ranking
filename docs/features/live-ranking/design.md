@@ -68,7 +68,9 @@ D1 batch 트랜잭션에서 공개 상태 확인, 조건부 dedup UPSERT와 `cha
 - https://developers.cloudflare.com/workers/static-assets/binding/
 - https://upstash.com/blog/nextjs13-approuter-view-counter (중복 제외 조회 구조 참고)
 
-## 남은 운영 단계
+## 운영 단계
+
+아래 단계는 모두 적용했다. 확인 내용은 [배포 기록](deployment.md)을 따른다. 모바일웹 자동 연결 해제 여부는 확인 기록이 없다.
 
 실제 DB ID 설정, 충분히 긴 DEDUP_SECRET 등록, 운영 카탈로그 적용, 배포, 실제 스킨에 삽입 후 검사. 모바일웹 자동 연결을 해제해야 사용자 스킨 로더의 실행 범위를 일관되게 할 수 있다. 별도 기본 모바일웹으로 직접 /m/ 접근한 경우는 지원하지 않는다. 배포 성공과 실제 블로그 설치를 서로 다른 완료 조건으로 기록한다.
 

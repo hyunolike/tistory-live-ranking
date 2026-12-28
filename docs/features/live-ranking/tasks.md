@@ -5,7 +5,7 @@
 - [x] 소유자 블로그 기본 표시, `promotion="none"` 해제, 다른 블로그 미표시 테스트를 먼저 작성하고 실패 확인
 - [x] 위젯 표시 조건 구현과 명세, 설계, README 갱신
 - [x] 타입 검사, API 테스트, 빌드 dry-run, 전체 브라우저 테스트
-- [ ] 운영 배포와 실제 블로그 표시 확인
+- [x] 운영 배포와 실제 블로그 데스크톱 표시 확인 ([배포 기록](deployment.md))
 
 ## 선택형 게임 배너 — R12, 2026-12-26
 
@@ -18,7 +18,7 @@
 - [x] 타입 검사, API 테스트 31/31, 빌드 dry-run 통과
 - [x] 전체 브라우저 29/29, 화면 직접 확인, 새 문맥 독립 변경 검토 LGTM 및 기록
 
-작업 위치는 `feat/ai-nunchi-promotion` worktree다. 운영 배포와 실제 스킨 수정은 별도 범위다.
+작업 위치는 `feat/ai-nunchi-promotion` worktree다. PR #5로 main에 병합했고 2026-12-28에 운영 반영을 확인했다. 실제 스킨에 `promotion` 속성이 없어 표시되지 않던 문제는 위의 자동 표시 작업으로 해결했다.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox syntax for tracking.
 
@@ -95,11 +95,11 @@
 - [x] 원격 마이그레이션과 공개 글 카탈로그 적용
 - [x] 운영 비밀키와 Worker 배포
 - [x] 공개 HTTPS, API, 정적 파일과 운영 DB 검증
-- [ ] 실제 스킨 방문으로 수집부터 랭킹까지 연결 검증
+- [x] 실제 스킨 방문으로 수집부터 랭킹까지 연결 검증 (2026-12-28 확인)
 - [x] 실제 배포 주소가 들어간 설치 조각과 운영 기록 갱신
-- [ ] 티스토리 인증 상태 확인 후 실제 스킨 적용 및 검증
+- [x] 실제 스킨 적용 및 검증 (2026-12-28 확인)
 
-운영 API와 정적 배포는 완료했다. 실제 스킨 적용은 공유 Chrome 조작 확인을 기다린다. 운영 조회수에 합성 검증 이벤트를 넣지 않았다.
+운영 API와 정적 배포, 실제 스킨 적용을 완료했다. 확인 근거와 한계는 [배포 기록](deployment.md)의 2026-12-28 항목에 있다. 운영 조회수에 합성 검증 이벤트를 넣지 않았다.
 
 ## HOT 한 줄 위젯 — R10, R11
 
