@@ -152,6 +152,21 @@ CSS 변수 `--ranking-accent`, `--ranking-text`, `--ranking-muted`, `--ranking-b
 - 선정 기록, 프로젝트 메뉴, AI 채팅과 기존 사이드바 목록은 그대로 둡니다. 문제가 생기면 추가한 HTML과 CSS, script 조각을 지우면 원래대로 돌아갑니다.
 </details>
 
+<details>
+<summary><strong>AI 눈치게임 홍보 배너 (선택)</strong></summary>
+
+순위 아래에 홍보 배너를 넣으려면 `promotion="ai-nunchi-game"`을 추가합니다. 데모와 소유자용 `examples/`에는 적용되어 있고, 공개 등록 페이지가 만드는 기본 설치 코드에는 포함하지 않습니다. 속성을 제거하면 홍보 영역도 사라집니다.
+
+```html
+<blog-live-ranking
+  api-base="https://tistory-live-ranking.tistory-live-ranking.workers.dev"
+  promotion="ai-nunchi-game"
+></blog-live-ranking>
+```
+
+배너는 TOP 5를 펼쳤을 때 목록 아래에 표시되고 [AI 눈치게임](https://ai-nunchi-game.hyunolike.dev/)을 새 창으로 엽니다. 별도의 클릭 수집은 없습니다. 1200×480 WebP 전용 이미지는 위젯 API 주소의 `/assets/ai-nunchi-banner.webp`에서 제공합니다. 그림이 로드되지 않아도 게임 설명과 시작 링크는 사용할 수 있습니다. [모바일에서 펼친 모습](docs/images/promotion-390.png)
+</details>
+
 ## 로컬 개발
 
 Node.js 22.12 이상과 pnpm 10.17을 사용합니다. Cloudflare 계정 없이 실행할 수 있습니다.
@@ -194,7 +209,7 @@ pnpm test:e2e
 
 ## 자체 Cloudflare 배포
 
-운영 Worker와 D1은 배포를 마쳤고 [배포 기록](docs/features/live-ranking/deployment.md)에 버전과 검증 내용을 남겼습니다. hyunolike 블로그의 실제 스킨 적용은 공유 Chrome 조작을 확인한 뒤 진행하며, 적용 전까지 운영 목록은 비어 있을 수 있습니다. 다른 Cloudflare 계정에 새로 배포할 때만 아래 단계를 따르세요.
+운영 Worker와 D1은 배포를 마쳤고 [배포 기록](docs/features/live-ranking/deployment.md)에 버전과 검증 내용을 남겼습니다. hyunolike 블로그의 실제 스킨에도 적용되어 조회를 집계하고 있습니다. 다른 Cloudflare 계정에 새로 배포할 때만 아래 단계를 따르세요.
 
 ![로컬과 GitHub Actions 검증 후 D1과 비밀값, 카탈로그를 준비하고 직접 배포해 공개 응답을 확인하는 과정](docs/images/deploy-process.png)
 

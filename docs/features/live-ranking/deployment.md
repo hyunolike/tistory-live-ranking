@@ -54,3 +54,13 @@
 - /health 정상. /?live=1에서 실제 빈 목록 안내를 확인했다. 운영 API의 items=[]와 collectedSince=null을 유지한다.
 - 설치 코드의 여백과 최대 너비를 한 줄 UI에 맞춰 갱신했다. 기본 빨강이며 --ranking-accent로 보라색 변경 가능.
 - 실제 티스토리 스킨은 여전히 저장하지 않았다. 다음 단계는 백업 후 examples/install.html을 현재 스킨에 추가하고 실제 글 방문의 수집과 랭킹을 확인하는 것이다.
+
+## 실제 스킨 적용과 배너 배포 확인 — 2026-12-28 KST
+
+공개 페이지와 운영 API를 읽기 전용으로 조회해 확인했다. 배포나 스킨 수정은 하지 않았다.
+
+- `hyunolike.tistory.com` 홈과 공개 글 `/81`의 HTML에 `site="hyunolike"` 위젯 태그와 `data-site="hyunolike"` 수집 스크립트가 있다. 위 "설치 상태"의 미적용 기록은 당시 이력이다.
+- 운영 랭킹 API의 `collectedSince`는 2026-11-28T23:16:09Z이고 최근 24시간 목록에 글 3개가 1회씩 있다. 확인을 위해 조회를 만들지 않았으며 브라우저에서 `/api/views`의 202를 직접 관찰한 것은 아니다.
+- PR #5(d0e2948)의 배너가 운영에 반영됐다. 공개 `widget.js`의 SHA-256 `a34968e0b39fc27baf6bdf62ec635dda9fd162dbefead9c7a41f2a2398cd069b`는 같은 소스의 로컬 빌드와 일치하고, `/assets/ai-nunchi-banner.webp`도 저장소 파일과 일치한다. 배포 시각과 Worker 버전 ID는 확인하지 않았다.
+- 실제 스킨의 위젯 태그에는 `promotion="ai-nunchi-game"`이 없어 블로그에 배너가 표시되지 않는다. 표시하려면 소유자가 속성을 추가한다.
+- 모바일웹 자동 연결 설정과 Safari/iOS 실기기는 확인하지 않았다.
