@@ -98,9 +98,15 @@ export class BlogLiveRanking extends HTMLElement {
     if(name==='promotion'){if(this.mounted)this.updatePromotion();return;}
     if(this.mounted&&this.isConnected){this.previous.clear();void this.load();this.stopTimer();this.startTimer();}
   }
+  private promotionEnabled(){
+    const value=this.getAttribute('promotion');
+    if(value!==null)return value==='ai-nunchi-game';
+    // Only the owner's blog promotes by default; other registered blogs must opt in.
+    return this.getAttribute('site')==='hyunolike'&&normalizeBlogOrigin(this.getAttribute('blog-origin'))===BLOG_ORIGIN;
+  }
   private updatePromotion(){
     const slot=this.root.querySelector<HTMLElement>('.promotion')!;
-    slot.hidden=this.getAttribute('promotion')!=='ai-nunchi-game'||!this.items.length;
+    slot.hidden=!this.promotionEnabled()||!this.items.length;
     if(slot.hidden)return;
     try{
       const base=new URL(this.getAttribute('api-base')||location.origin,location.href);

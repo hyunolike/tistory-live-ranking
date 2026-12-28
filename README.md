@@ -109,7 +109,7 @@ GitHub Actions는 검증만 수행하며 배포하지 않습니다. 공개 저�
 
 색상은 컴포넌트의 CSS 변수 `--ranking-accent`, `--ranking-text`, `--ranking-muted`, `--ranking-border`로 조정할 수 있습니다. 첨부 레퍼런스처럼 보라색 배지는 `blog-live-ranking { --ranking-accent: #5e2bb8; }`로 설정합니다. 수집을 끄고 디자인만 볼 때는 컴포넌트에 `demo`, 로더에 `data-track="false"`를 각각 지정합니다.
 
-순위 아래에 AI 눈치게임 홍보 배너를 넣으려면 `promotion="ai-nunchi-game"`을 추가합니다. 데모와 소유자용 `examples/`에는 적용되어 있습니다. 공개 등록 페이지가 만드는 기본 설치 코드에는 포함하지 않습니다. 속성을 제거하면 홍보 영역도 사라집니다.
+`site="hyunolike"`로 설치한 소유자 블로그에는 순위 아래에 AI 눈치게임 홍보 배너가 자동으로 표시됩니다. 숨기려면 `promotion="none"`을 추가합니다. 그 밖의 설치에서는 `promotion="ai-nunchi-game"`을 추가할 때만 표시합니다. 데모와 소유자용 `examples/`에는 적용되어 있습니다. 공개 등록 페이지가 만드는 기본 설치 코드에는 포함하지 않습니다. 이런 설치에서는 속성을 제거하면 홍보 영역도 사라집니다.
 
 ```html
 <blog-live-ranking
