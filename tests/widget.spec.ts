@@ -92,6 +92,8 @@ test('untrusted titles remain text and external ranking links are rejected', asy
 
 for(const width of [320,390,1440])test(`widget fits ${width}px with hostile host CSS and visible keyboard focus`,async({page})=>{
   await page.setViewportSize({width,height:1000});
+  // Keep the recorded screenshots independent of the random promotion order.
+  await page.addInitScript(()=>{Math.random=()=>.99;});
   await page.goto('/');
   await openRanking(page);
   await expect(page.locator('blog-live-ranking').getByRole('listitem')).toHaveCount(5);

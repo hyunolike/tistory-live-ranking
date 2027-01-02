@@ -109,16 +109,16 @@ GitHub Actions는 검증만 수행하며 배포하지 않습니다. 공개 저�
 
 색상은 컴포넌트의 CSS 변수 `--ranking-accent`, `--ranking-text`, `--ranking-muted`, `--ranking-border`로 조정할 수 있습니다. 첨부 레퍼런스처럼 보라색 배지는 `blog-live-ranking { --ranking-accent: #5e2bb8; }`로 설정합니다. 수집을 끄고 디자인만 볼 때는 컴포넌트에 `demo`, 로더에 `data-track="false"`를 각각 지정합니다.
 
-`site="hyunolike"`로 설치한 소유자 블로그에는 순위 아래에 AI 눈치게임 홍보 배너가 자동으로 표시됩니다. 숨기려면 `promotion="none"`을 추가합니다. 그 밖의 설치에서는 `promotion="ai-nunchi-game"`을 추가할 때만 표시합니다. 데모와 소유자용 `examples/`에는 적용되어 있습니다. 공개 등록 페이지가 만드는 기본 설치 코드에는 포함하지 않습니다. 이런 설치에서는 속성을 제거하면 홍보 영역도 사라집니다.
+`site="hyunolike"`로 설치한 소유자 블로그에는 순위 아래에 AI 눈치게임과 고양이 보험사 홍보 배너가 슬라이드로 자동 표시됩니다. 숨기려면 `promotion="none"`을 추가합니다. 그 밖의 설치에서는 `promotion`에 게임 ID(`ai-nunchi-game`, `cat-insurer`)를 공백으로 구분해 넣을 때만 그 게임을 표시합니다. 데모와 소유자용 `examples/`에는 적용되어 있습니다. 공개 등록 페이지가 만드는 기본 설치 코드에는 포함하지 않습니다. 이런 설치에서는 속성을 제거하면 홍보 영역도 사라집니다.
 
 ```html
 <blog-live-ranking
   api-base="https://tistory-live-ranking.tistory-live-ranking.workers.dev"
-  promotion="ai-nunchi-game"
+  promotion="ai-nunchi-game cat-insurer"
 ></blog-live-ranking>
 ```
 
-배너는 TOP 5를 펼쳤을 때 목록 아래에 표시되고 [AI 눈치게임](https://ai-nunchi-game.hyunolike.dev/)을 새 창으로 엽니다. 별도의 클릭 수집은 없습니다. 1200×480 WebP 전용 이미지는 위젯 API 주소의 `/assets/ai-nunchi-banner.webp`에서 제공합니다. 그림이 로드되지 않아도 게임 설명과 시작 링크는 사용할 수 있습니다.
+배너는 TOP 5를 펼쳤을 때 목록 아래에 표시되고 [AI 눈치게임](https://ai-nunchi-game.hyunolike.dev/)이나 [고양이 보험사](https://cat-insurer.pages.dev/)를 새 창으로 엽니다. 순서는 페이지를 열 때마다 무작위로 정하고 5초마다 넘어갑니다. 이전, 정지, 다음 버튼과 터치로도 넘길 수 있습니다. 별도의 클릭 수집은 없습니다. 게임을 추가하려면 `src/widget/promotions.ts`의 목록에 항목을 더하고 1200×480 WebP를 `assets/`에 넣습니다. 그림이 로드되지 않아도 게임 설명과 시작 링크는 사용할 수 있습니다.
 
 ## 수치의 의미와 운영 한계
 
