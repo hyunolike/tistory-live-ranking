@@ -159,11 +159,12 @@ export class BlogLiveRanking extends HTMLElement {
     (this.root.querySelector('.period-label') as HTMLElement).hidden=demo;
     this.retry.hidden=true;
     (this.root.querySelector('.refresh-warning') as HTMLElement).hidden=true;
-    const previous=this.previous.get(this.selected);
+    // Demo data is always at hand; clearing it first would collapse the panel and jump the page.
+    const previous=demo?demoRanking(this.selected):this.previous.get(this.selected);
     if(previous)this.render(previous);
     else {this.list.replaceChildren();this.list.hidden=true;this.status.hidden=true;this.tickerMessage('인기글을 불러오는 중입니다.');this.stamp.textContent='';}
+    if(demo){this.removeAttribute('aria-busy');return;}
     this.setAttribute('aria-busy','true');
-    if(demo){this.render(demoRanking(this.selected));this.removeAttribute('aria-busy');return;}
     const controller=new AbortController();
     this.request=controller;
     const timer=setTimeout(()=>controller.abort(),10_000);
