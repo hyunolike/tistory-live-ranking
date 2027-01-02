@@ -27,7 +27,7 @@ test('promotion follows five ranks, serves a real asset and links directly to ga
   await expect(link).toHaveAttribute('rel','noopener noreferrer');
   await expect(page.locator('.promotion-label')).toHaveText('홍보');
   await page.locator('.promotion-image').scrollIntoViewIfNeeded();
-  await expect.poll(()=>page.locator('.promotion-image').evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth===1200&&el.naturalHeight===480)).toBe(true);
+  await expect.poll(()=>page.locator('.promotion-image').evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth===1200&&el.naturalHeight===1000)).toBe(true);
   await link.focus();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button',{name:'인기글 전체 보기'})).toBeFocused();
@@ -110,7 +110,7 @@ test('asset uses API origin and broken image retains usable text and game link',
   await page.getByRole('button',{name:'인기글 전체 보기'}).click();
   await page.locator('.promotion-link').scrollIntoViewIfNeeded();
   await expect.poll(()=>images.length).toBe(1);
-  expect(images).toEqual(['https://widgets.test/assets/ai-nunchi-banner.webp']);
+  expect(images).toEqual(['https://widgets.test/assets/ai-nunchi-slide.webp']);
   await expect(page.locator('.promotion-image')).toBeHidden();
   await expect(page.getByRole('link',{name:'AI 눈치게임 게임 시작 (새 창)'})).toBeVisible();
   await expect(page.locator('.promotion-description')).toHaveText('AI가 고른 답을 맞혀보세요');
@@ -130,6 +130,9 @@ for(const width of [320,390,1440])test(`banner fits ${width}px and 300px contain
   await page.screenshot({path:`docs/images/promotion-${width}.png`,fullPage:true});
   await page.locator('blog-live-ranking').evaluate(el=>(el as HTMLElement).style.width='min(300px,100%)');
   expect(await page.locator('.promotion').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+  // Controls and the start label share the bottom edge of the picture without touching.
+  const controls=(await page.locator('.promotion-controls').boundingBox())!,cta=(await page.locator('.promotion-slide:not([inert]) .promotion-cta').boundingBox())!;
+  expect(controls.x+controls.width).toBeLessThanOrEqual(cta.x-4);
   for(const button of await page.locator('.promotion-controls button').all()){
     const box=(await button.boundingBox())!;
     expect(Math.min(box.width,box.height)).toBeGreaterThanOrEqual(24);
@@ -152,13 +155,13 @@ test('random order decides the first game and both games share the slot',async({
     await current(page).focus();
     await page.keyboard.press('Tab');
     await expect(page.getByRole('button',{name:'이전 게임'})).toBeFocused();
-    await expect(page.locator('.promotion-count')).toHaveText('1 / 2');
+    await expect(page.locator('.promotion-count')).toHaveText('1/2');
     await page.getByRole('button',{name:'다음 게임'}).click();
     await expect(current(page)).toHaveAttribute('aria-label',second);
     await expect(current(page)).toBeInViewport({ratio:.9});
-    await expect(page.locator('.promotion-count')).toHaveText('2 / 2');
+    await expect(page.locator('.promotion-count')).toHaveText('2/2');
     await page.getByRole('button',{name:'다음 게임'}).click();
-    await expect(page.locator('.promotion-count')).toHaveText('1 / 2');
+    await expect(page.locator('.promotion-count')).toHaveText('1/2');
     await page.getByRole('button',{name:'이전 게임'}).click();
     await expect(current(page)).toHaveAttribute('aria-label',second);
   }
@@ -172,7 +175,7 @@ test('cat insurer slide has a real image, promotion label and direct game link',
   await expect(link).toHaveAttribute('href','https://cat-insurer.pages.dev/');
   await expect(link).toHaveAttribute('rel','noopener noreferrer');
   await expect(page.locator('.promotion-label')).toHaveText('홍보');
-  await expect.poll(()=>page.locator('.promotion-image').evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth===1200&&el.naturalHeight===480)).toBe(true);
+  await expect.poll(()=>page.locator('.promotion-image').evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth===1200&&el.naturalHeight===1000)).toBe(true);
   await expect(page.locator('.promotion-controls')).toBeHidden();
 });
 
@@ -183,33 +186,33 @@ test('slides advance every 5s only while open, and stop on hover, pause, hidden 
   const count=page.locator('.promotion-count');
   await page.clock.runFor(15_000);
   await expand(page);
-  await expect(count).toHaveText('1 / 2');
+  await expect(count).toHaveText('1/2');
   await page.clock.runFor(5_000);
-  await expect(count).toHaveText('2 / 2');
+  await expect(count).toHaveText('2/2');
   await page.clock.runFor(5_000);
-  await expect(count).toHaveText('1 / 2');
+  await expect(count).toHaveText('1/2');
 
   await page.locator('.promotion-copy').first().hover();
   await page.clock.runFor(15_000);
-  await expect(count).toHaveText('1 / 2');
+  await expect(count).toHaveText('1/2');
   await page.getByRole('button',{name:'게임 홍보 자동 넘김 정지'}).click();
   await page.locator('.heading').hover();
   await page.clock.runFor(15_000);
-  await expect(count).toHaveText('1 / 2');
+  await expect(count).toHaveText('1/2');
   await page.getByRole('button',{name:'게임 홍보 자동 넘김 시작'}).click();
   await page.locator('.heading').hover();
   await page.clock.runFor(5_000);
-  await expect(count).toHaveText('2 / 2');
+  await expect(count).toHaveText('2/2');
 
   const hide=(hidden:boolean)=>page.evaluate(hidden=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>hidden});document.dispatchEvent(new Event('visibilitychange'));},hidden);
   await hide(true);
   await page.clock.runFor(15_000);
-  await expect(count).toHaveText('2 / 2');
+  await expect(count).toHaveText('2/2');
   await hide(false);
   await page.keyboard.press('Escape');
   await page.mouse.click(0,0);
   await page.clock.runFor(15_000);
-  await expect(count).toHaveText('2 / 2');
+  await expect(count).toHaveText('2/2');
 });
 
 test('keyboard focus stops slides; reduced motion disables autoplay but keeps manual controls',async({page})=>{
@@ -222,15 +225,15 @@ test('keyboard focus stops slides; reduced motion disables autoplay but keeps ma
   for(let i=0;i<6;i++)await page.keyboard.press('Tab');
   await expect(page.getByRole('link',{name:nunchi})).toBeFocused();
   await page.clock.runFor(15_000);
-  await expect(count).toHaveText('1 / 2');
+  await expect(count).toHaveText('1/2');
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.mouse.click(0,0);
   await expand(page);
   await expect(page.locator('.promotion-pause')).toBeHidden();
   await page.clock.runFor(15_000);
-  await expect(count).toHaveText('1 / 2');
+  await expect(count).toHaveText('1/2');
   await page.getByRole('button',{name:'다음 게임'}).click();
-  await expect(count).toHaveText('2 / 2');
+  await expect(count).toHaveText('2/2');
 });
 
 test('horizontal touch swipe changes the game without opening it',async({page})=>{
@@ -244,9 +247,9 @@ test('horizontal touch swipe changes the game without opening it',async({page})=
     return link.dispatchEvent(new MouseEvent('click',{detail:1,bubbles:true,composed:true,cancelable:true}));
   },[from,to]);
   expect(await swipe(300,200)).toBe(false);
-  await expect(page.locator('.promotion-count')).toHaveText('2 / 2');
+  await expect(page.locator('.promotion-count')).toHaveText('2/2');
   expect(await swipe(200,300)).toBe(false);
-  await expect(page.locator('.promotion-count')).toHaveText('1 / 2');
+  await expect(page.locator('.promotion-count')).toHaveText('1/2');
   // Browsers usually send no click after a real swipe; a later keyboard activation must still work.
   expect(await page.locator('.promotion-track').evaluate(el=>{
     const link=el.querySelector('.promotion-slide:not([inert]) a')!;
@@ -282,7 +285,7 @@ test('returning to the tab keeps slides stopped under a stationary mouse',async(
   await page.locator('.promotion-copy').first().hover();
   for(const hidden of [true,false])await page.evaluate(hidden=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>hidden});document.dispatchEvent(new Event('visibilitychange'));},hidden);
   await page.clock.runFor(15_000);
-  await expect(page.locator('.promotion-count')).toHaveText('1 / 2');
+  await expect(page.locator('.promotion-count')).toHaveText('1/2');
 });
 
 test('refresh and period change keep the current slide',async({page})=>{
@@ -294,5 +297,5 @@ test('refresh and period change keep the current slide',async({page})=>{
   await page.getByRole('button',{name:'최근 1시간',exact:true}).click();
   await expect(page.locator('.posts > li')).toHaveCount(1);
   await expect(current(page)).toHaveAttribute('aria-label',cat);
-  await expect(page.locator('.promotion-count')).toHaveText('2 / 2');
+  await expect(page.locator('.promotion-count')).toHaveText('2/2');
 });

@@ -1,9 +1,9 @@
 interface Promotion { id:string; title:string; meta:string; description:string; alt:string; image:string; href:string; pixelated?:boolean }
 
-// To add a game, add one entry here and a 1200×480 WebP in assets/.
+// To add a game, add one entry here and a 1200×1000 WebP in assets/. Keep the top third quiet: the copy sits on it.
 const PROMOTIONS:readonly Promotion[]=[
-  {id:'ai-nunchi-game',title:'AI 눈치게임',meta:'2분 게임',description:'AI가 고른 답을 맞혀보세요',alt:'여섯 AI 로봇과 주황 고양이가 겨루는 픽셀아트 게임',image:'/assets/ai-nunchi-banner.webp',href:'https://ai-nunchi-game.hyunolike.dev/',pixelated:true},
-  {id:'cat-insurer',title:'고양이 보험사',meta:'7일 경영 게임',description:'고양이 사장이 되어 이웃을 지켜주세요',alt:'보험 가게 앞에서 손을 흔드는 토끼, 고양이 사장, 곰, 고래',image:'/assets/cat-insurer-banner.webp',href:'https://cat-insurer.pages.dev/'}
+  {id:'ai-nunchi-game',title:'AI 눈치게임',meta:'2분 게임',description:'AI가 고른 답을 맞혀보세요',alt:'여섯 AI 로봇과 주황 고양이가 겨루는 픽셀아트 게임',image:'/assets/ai-nunchi-slide.webp',href:'https://ai-nunchi-game.hyunolike.dev/',pixelated:true},
+  {id:'cat-insurer',title:'고양이 보험사',meta:'7일 경영 게임',description:'고양이 사장이 되어 이웃을 지켜주세요',alt:'보험 가게 앞에서 손을 흔드는 토끼, 고양이 사장, 곰, 고래',image:'/assets/cat-insurer-slide.webp',href:'https://cat-insurer.pages.dev/'}
 ];
 const INTERVAL=5_000;
 const SWIPE_DISTANCE=40;
@@ -20,10 +20,11 @@ export type PromotionSelection=string|null;
 export const promotionMarkup=`<aside class="promotion" aria-label="게임 홍보" hidden>
   <div class="promotion-viewport"><div class="promotion-track"></div></div>
   <div class="promotion-controls" role="group" aria-label="게임 홍보 넘기기" hidden>
-    <span class="promotion-count" aria-hidden="true"></span><span class="promotion-status" aria-live="off"></span>
+    <span class="promotion-status" aria-live="off"></span>
+    <span class="promotion-pill"><span class="promotion-count" aria-hidden="true"></span>
     <button type="button" class="promotion-prev" aria-label="이전 게임"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="m10 4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <button type="button" class="promotion-next" aria-label="다음 게임"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></span>
     <button type="button" class="promotion-pause"><span class="pause-icon" aria-hidden="true"></span></button>
-    <button type="button" class="promotion-next" aria-label="다음 게임"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
   </div>
 </aside>`;
 
@@ -97,7 +98,7 @@ export class PromotionCarousel {
   private slide(game:Promotion){
     const slide=document.createElement('div');slide.className='promotion-slide';slide.dataset.game=game.id;
     const link=document.createElement('a');link.className='promotion-link';link.href=game.href;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',`${game.title} 게임 시작 (새 창)`);
-    link.innerHTML='<img class="promotion-image" width="1200" height="480" decoding="async" draggable="false"><span class="promotion-copy"><span class="promotion-meta"><span class="promotion-label">홍보</span><span class="promotion-kind"></span></span><strong></strong><span class="promotion-description"></span><span class="promotion-cta">게임 시작 <span aria-hidden="true">↗</span></span></span>';
+    link.innerHTML='<img class="promotion-image" width="1200" height="1000" decoding="async" draggable="false"><span class="promotion-copy"><span class="promotion-meta"><span class="promotion-label">홍보</span><span class="promotion-kind"></span></span><strong></strong><span class="promotion-description"></span><span class="promotion-cta">게임 시작 <span aria-hidden="true">↗</span></span></span>';
     const image=link.querySelector('img')!;
     image.alt=game.alt;image.classList.toggle('pixelated',Boolean(game.pixelated));
     image.addEventListener('error',()=>{image.hidden=true;});
@@ -118,7 +119,7 @@ export class PromotionCarousel {
     this.track.style.transform=`translateX(${-100*this.current}%)`;
     [...this.track.children].forEach((slide,i)=>slide.toggleAttribute('inert',i!==this.current));
     const total=this.games.length;
-    this.slot.querySelector('.promotion-count')!.textContent=`${this.current+1} / ${total}`;
+    this.slot.querySelector('.promotion-count')!.textContent=`${this.current+1}/${total}`;
     this.slot.querySelector('.promotion-status')!.textContent=total?`전체 ${total}개 중 ${this.current+1}번째, ${this.games[this.current]!.title}`:'';
   }
   /** Moves the reader makes are announced; automatic ones must not interrupt. */

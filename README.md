@@ -118,7 +118,7 @@ GitHub Actions는 검증만 수행하며 배포하지 않습니다. 공개 저�
 ></blog-live-ranking>
 ```
 
-배너는 TOP 5를 펼쳤을 때 목록 아래에 표시되고 [AI 눈치게임](https://ai-nunchi-game.hyunolike.dev/)이나 [고양이 보험사](https://cat-insurer.pages.dev/)를 새 창으로 엽니다. 순서는 페이지를 열 때마다 무작위로 정하고 5초마다 넘어갑니다. 이전, 정지, 다음 버튼과 터치로도 넘길 수 있습니다. 별도의 클릭 수집은 없습니다. 게임을 추가하려면 `src/widget/promotions.ts`의 목록에 항목을 더하고 1200×480 WebP를 `assets/`에 넣습니다. 그림이 로드되지 않아도 게임 설명과 시작 링크는 사용할 수 있습니다.
+배너는 TOP 5를 펼쳤을 때 목록 아래에 표시되고 [AI 눈치게임](https://ai-nunchi-game.hyunolike.dev/)이나 [고양이 보험사](https://cat-insurer.pages.dev/)를 새 창으로 엽니다. 순서는 페이지를 열 때마다 무작위로 정하고 5초마다 넘어갑니다. 이전, 정지, 다음 버튼과 터치로도 넘길 수 있습니다. 별도의 클릭 수집은 없습니다. 게임을 추가하려면 `src/widget/promotions.ts`의 목록에 항목을 더하고 1200×1000 WebP를 `assets/`에 넣습니다. 그림이 로드되지 않아도 게임 설명과 시작 링크는 사용할 수 있습니다.
 
 ## 수치의 의미와 운영 한계
 
